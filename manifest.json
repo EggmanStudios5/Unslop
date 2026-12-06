@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Unslop",
+  "version": "0.1.0",
+  "description": "Privacy-first crowdsourced flagging and hiding of AI-generated content across the web.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "unslop@unslop.example",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "contextMenus",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": ["src/background/index.js"],
+    "type": "module",
+    "persistent": false
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Unslop",
+    "default_icon": "assets/icons/icon.svg"
+  },
+  "icons": {
+    "48": "assets/icons/icon.svg",
+    "96": "assets/icons/icon.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "run_at": "document_idle",
+      "js": [
+        "src/content/namespace.js",
+        "src/content/overlay.js",
+        "src/content/youtube.js",
+        "src/content/image_watcher.js",
+        "src/content/index.js"
+      ]
+    }
+  ]
+}
